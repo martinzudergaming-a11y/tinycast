@@ -133,7 +133,7 @@ struct AISettingsView: View {
             Toggle(isOn: $settings.webSearchEnabled) {
                 Text("Web search")
                 Text(
-                    "Sends prompts on to a search engine when the route offers one — ChatGPT and OpenRouter.")
+                    "Sends prompts on to a search engine when the route offers one — ChatGPT, OpenRouter and OrcaRouter.")
             }
         } header: {
             Text("Chat")
@@ -313,7 +313,7 @@ struct AISettingsView: View {
             Text("API Connections")
         } footer: {
             Text(
-                "OpenAI, Claude, Gemini and OpenRouter are presets. Custom OpenAI-compatible "
+                "OpenAI, Claude, Gemini, OpenRouter and OrcaRouter are presets. Custom OpenAI-compatible "
                     + "endpoints are supported too. API keys stay in your login Keychain."
             )
             .font(.caption)
@@ -819,6 +819,7 @@ private struct AIConnectionEditorSheet: View {
         case .anthropic: return "Model ID (e.g. claude-sonnet-4-6)"
         case .gemini: return "Model ID (e.g. gemini-3.7-flash)"
         case .openRouter: return "Model ID (e.g. openai/gpt-5.4-mini)"
+        case .orcaRouter: return "Model ID (e.g. openai/gpt-5.4-mini)"
         }
     }
 
@@ -834,7 +835,7 @@ private struct AIConnectionEditorSheet: View {
     }
 
     private var modelSearchPlaceholder: String {
-        connection.provider == .openRouter
+        connection.provider == .openRouter || connection.provider == .orcaRouter
             ? "Search by model or company" : "Search available models"
     }
 

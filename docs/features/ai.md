@@ -96,7 +96,7 @@ depends on neither, and Quick Actions carries its own route rather than borrowin
 
 `AIModelSelection` has three cases: `.appleIntelligence`, `.chatGPT` and `.api`. The first needs no
 connection at all — `AppleIntelligenceProvider` talks to the Foundation Models framework, so there is
-nothing to name and nothing to store. The other two route through `AIProviderKind`, which exposes four
+nothing to name and nothing to store. The other two route through `AIProviderKind`, which exposes five
 named presets plus a custom OpenAI-compatible route:
 
 | Setting | Transport | Default base URL |
@@ -106,6 +106,7 @@ named presets plus a custom OpenAI-compatible route:
 | Anthropic Claude | Anthropic Messages | `https://api.anthropic.com` |
 | Google Gemini | Gemini's OpenAI-compatible API | `https://generativelanguage.googleapis.com/v1beta/openai` |
 | OpenRouter | OpenAI-compatible | `https://openrouter.ai/api/v1` |
+| OrcaRouter | OpenAI-compatible | `https://api.orcarouter.ai/v1` |
 | OpenAI Compatible | OpenAI-compatible | user-editable |
 
 The base URL stays editable for every preset because gateways and organization proxies are legitimate
@@ -190,8 +191,9 @@ active label, glyph and disclosure chevron layered over `BarButton` — which is
 type filter is now, so the two header menus hover and open identically. Its menu is the palette's
 fourth `OpenMenu` case, `.topTrailing` like the type filter, and it opens on the selected model. Each
 row leads with the vendor's mark — `AIBrand` resolves it from a native connection's provider, or for
-OpenRouter and OpenAI-compatible endpoints from the model id (`anthropic/claude-…`, `deepseek-chat`,
-`o4-mini`). The marks are ~300 B–2 KB monochrome template SVGs in `Assets.xcassets` (`AIBrand*`),
+OpenRouter, OrcaRouter and OpenAI-compatible endpoints from the model id (`anthropic/claude-…`,
+`deepseek-chat`, `o4-mini`). The marks are ~300 B–2 KB monochrome template SVGs in `Assets.xcassets`
+(`AIBrand*`),
 twelve from Simple Icons and Z.ai from `@lobehub/icons`, so they tint with the row like a symbol; an
 unrecognised model keeps the generic sparkle. Provenance, the MIT notice and the trademark position
 are recorded in [`NOTICE.md`](../../NOTICE.md) — the CC0 on the Simple Icons project does not extend
@@ -272,6 +274,7 @@ URLs, and as `input_image` when prior turns are injected.
 | Apple Intelligence | never — it reaches nothing | never — the model is text-only |
 | ChatGPT subscription | Codex `web_search` config | `image` input part |
 | OpenRouter | `plugins: [{id: "web"}]` — OpenRouter's own layer, any model | `image_url` part, only for models whose catalog lists the `image` modality |
+| OrcaRouter | `web_search_options` — OrcaRouter's own layer, any model | `image_url` part, only for models whose catalog lists the `image` modality |
 | OpenAI / Gemini / compatible | not offered | `image_url` part, assumed supported |
 | Anthropic | not offered | base64 `image` block |
 

@@ -5,7 +5,7 @@ also redistributes the third-party material recorded below, under the terms stat
 
 ## Brand marks — `Tinycast/Assets.xcassets/AIBrand*.imageset`
 
-Thirteen monochrome template SVGs, ~300 B–2 KB each, drawn beside a model's name in the model
+Fourteen monochrome template SVGs, ~300 B–2 KB each, drawn beside a model's name in the model
 picker and the chat header so a route is recognisable at a glance.
 
 Every mark is the trademark of the company it identifies. Tinycast uses them only to name that
@@ -23,6 +23,12 @@ whose trademarks stay with their owners, and the absence of licence data for a g
 imply the icon is unlicensed. Anyone redistributing Tinycast, or reusing these files from it,
 should read the disclaimer and satisfy themselves about the brands involved:
 <https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md>.
+
+### OrcaRouter — one mark
+
+`orcarouter`, derived from the OrcaRouter favicon in
+<https://github.com/Continuum-AI-Corp/docs>, the project's own docs repository. Its licence terms
+apply to that source.
 
 ### Lobe Icons — one mark
 

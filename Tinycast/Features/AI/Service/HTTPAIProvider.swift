@@ -91,6 +91,10 @@ struct HTTPAIProvider: AIProvider {
             if input.webSearch, configuration.provider == .openRouter {
                 value["plugins"] = [["id": "web"]]
             }
+            // OrcaRouter's own search layer, exposed through OpenAI's web_search_options.
+            if input.webSearch, configuration.provider == .orcaRouter {
+                value["web_search_options"] = ["search_context_size": "medium"]
+            }
             body = value
         case .anthropic:
             request.setValue(apiKey, forHTTPHeaderField: "x-api-key")

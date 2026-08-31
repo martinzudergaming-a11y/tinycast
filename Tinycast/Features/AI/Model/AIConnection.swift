@@ -5,6 +5,7 @@ enum AIProviderKind: String, CaseIterable, Codable, Identifiable, Sendable {
     case anthropic
     case gemini
     case openRouter
+    case orcaRouter
     case openAICompatible
 
     var id: String { rawValue }
@@ -15,6 +16,7 @@ enum AIProviderKind: String, CaseIterable, Codable, Identifiable, Sendable {
         case .anthropic: return "Anthropic Claude"
         case .gemini: return "Google Gemini"
         case .openRouter: return "OpenRouter"
+        case .orcaRouter: return "OrcaRouter"
         case .openAICompatible: return "OpenAI Compatible"
         }
     }
@@ -25,6 +27,7 @@ enum AIProviderKind: String, CaseIterable, Codable, Identifiable, Sendable {
         case .anthropic: return "https://api.anthropic.com"
         case .gemini: return "https://generativelanguage.googleapis.com/v1beta/openai"
         case .openRouter: return "https://openrouter.ai/api/v1"
+        case .orcaRouter: return "https://api.orcarouter.ai/v1"
         case .openAICompatible: return "https://api.openai.com/v1"
         }
     }
@@ -61,9 +64,10 @@ struct AIConnection: Codable, Equatable, Identifiable, Sendable {
     }
 
     func capabilities(for model: String) -> AIModelCapabilities {
-        AIModelCapabilities(
-            images: provider != .openRouter || visionModels.contains(model),
-            webSearch: provider == .openRouter)
+        let isAggregator = provider == .openRouter || provider == .orcaRouter
+        return AIModelCapabilities(
+            images: !isAggregator || visionModels.contains(model),
+            webSearch: isAggregator)
     }
 }
 
